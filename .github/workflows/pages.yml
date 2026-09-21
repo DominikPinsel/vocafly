@@ -4,6 +4,11 @@ name: Publish Pages site
 # Settings → Pages → Build and deployment → Source to "GitHub Actions";
 # then run this workflow from the Actions tab to publish the site.
 # The repository's own files are the artifact — there is no build step.
+#
+# The site lives at https://dominikpinsel.github.io/lingo-swipe/ , so the
+# privacy notice is .../lingo-swipe/privacy and support is .../lingo-swipe/support.
+# Every link in the pages is relative, so the site also works from any other
+# base path the repository is mirrored to.
 
 on:
   workflow_dispatch:
@@ -38,5 +43,29 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # deploy-pages answers "HttpError: Not Found" with no hint when Pages has
+      # never been switched on for the repository. Ask first, so the run names
+      # the setting to change instead. `has_pages` on the repository endpoint is
+      # the signal that answers correctly for anonymous and authenticated
+      # callers; the dedicated /pages endpoint 404s for enabled repos without a
+      # usable token, which would make this check lie.
+      - name: Check that Pages is enabled
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          enabled=$(curl -sS \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY" | jq -r .has_pages)
+          if [ "$enabled" = "false" ]; then
+            echo "::error::GitHub Pages is not enabled for $GITHUB_REPOSITORY. Open Settings → Pages → Build and deployment → Source, pick \"GitHub Actions\", save, then run this workflow again."
+            exit 1
+          fi
+          if [ "$enabled" != "true" ]; then
+            echo "::warning::Could not read Pages status (got '$enabled'); continuing."
+          else
+            echo "GitHub Pages is enabled for $GITHUB_REPOSITORY"
+          fi
+
       - id: deployment
         uses: actions/deploy-pages@v4
