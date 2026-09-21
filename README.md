@@ -1,2 +1,0 @@
-# lingo-swipe-privacy
-
