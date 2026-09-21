@@ -1,0 +1,42 @@
+name: Publish Pages site
+
+# Publishing is deliberately manual. Before the first run, set
+# Settings → Pages → Build and deployment → Source to "GitHub Actions";
+# then run this workflow from the Actions tab to publish the site.
+# The repository's own files are the artifact — there is no build step.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    name: Package static site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # upload-pages-artifact leaves out hidden files, .git and .github,
+      # so the workflow itself and .nojekyll are never published.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
