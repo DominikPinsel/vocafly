@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice — LingoSwipe</title>
+<meta name="description" content="How LingoSwipe handles your data: it does not collect, transmit, share or sell any personal data. Progress lives on your device, optionally in your own private iCloud database.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="masthead">
+  <p class="wordmark"><span aria-hidden="true">↔</span> <a href="../">LingoSwipe</a></p>
+  <nav aria-label="Site">
+    <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../support/">Support</a></li>
+      <li><a href="./" aria-current="page">Privacy</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content">
+  <h1>Privacy notice</h1>
+  <p class="meta">Last updated: 21 September 2026 &middot; Applies to LingoSwipe for iOS and iPadOS</p>
+
+  <div class="callout">
+    <p><strong>LingoSwipe does not collect, transmit, share or sell any personal
+    data.</strong> There is no account, no ad network, no analytics SDK and no
+    server of ours. Your vocabulary and progress stay on your device, or in your
+    own private iCloud database if you turn sync on.</p>
+  </div>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>No account, no email address, no name, no contact details are requested or stored.</li>
+    <li>No advertising, no trackers, no analytics, no crash-reporting SDK.</li>
+    <li>The app works entirely offline. Nothing is uploaded to make it work.</li>
+    <li>Optional sync goes to <em>your</em> iCloud private database (CloudKit), which only you and Apple can access.</li>
+    <li>Deleting the app deletes everything it kept on the device.</li>
+  </ul>
+
+  <h2>What the app stores, and where</h2>
+  <p>
+    Vocabulary, learning progress, statistics, streak ledger, settings and the
+    review schedule for every word are written to local storage on your device
+    with Apple's SwiftData framework.
+  </p>
+  <p>
+    Learning progress is additionally kept in <strong>your own iCloud private
+    database</strong> (Apple CloudKit) so it survives a new phone or a
+    reinstall. That database belongs to your Apple&nbsp;ID: it is not readable by
+    us, we hold no key to it, and no third-party server is involved. Sync is
+    silent and optional — with iCloud switched off for the app, progress simply
+    stays on the device.
+  </p>
+  <p>
+    Uninstalling the app removes its local data, including the local mirror of
+    your progress. Progress remains in your iCloud storage until you delete it
+    yourself: <em>iOS Settings&nbsp;&rarr; Apple&nbsp;ID&nbsp;&rarr; iCloud&nbsp;&rarr;
+    Manage Storage&nbsp;&rarr; LingoSwipe</em>. Apple's own privacy terms govern
+    that storage.
+  </p>
+
+  <h2>Permissions, and what they are used for</h2>
+  <dl class="permissions">
+    <dt>Microphone</dt>
+    <dd>Speak Mode listens to your spoken answer so it can give feedback. The
+    audio is processed to produce a result and is never recorded, stored or
+    transmitted by the app.</dd>
+
+    <dt>Speech recognition</dt>
+    <dd>Speak Mode recognises the language you are learning. Recognition uses
+    Apple's on-device APIs where the device and language support it; the app
+    adds no speech service of its own and stores no transcripts.</dd>
+
+    <dt>Notifications</dt>
+    <dd>Optional, and only after you accept the reminder prompt or switch
+    reminders on in Settings. The app schedules a single local daily practice
+    reminder; its text is built on your device from your due-word count and
+    streak. There is no push server — iOS delivers it. Turn it off any time in
+    the app's Settings or in iOS Settings.</dd>
+  </dl>
+
+  <h2>Third parties</h2>
+  <p>
+    The app contains no third-party SDKs for analytics, advertising, attribution,
+    social logins or crash reporting. It talks to Apple's frameworks only:
+    SwiftData, CloudKit, Speech and UserNotifications.
+  </p>
+  <p>
+    If you test a beta of the app through TestFlight or buy it through the App
+    Store, Apple's usual diagnostics and purchase data apply. Those are Apple's
+    terms, not ours, and the app itself still sends nothing out.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    LingoSwipe is suitable for all ages and collects no personal data from
+    anyone, children included. There is no chat, no user-generated content and
+    no outside links inside the app.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    If this notice changes, the date above changes and the updated text is
+    published here and in the app's source repository. Material changes are
+    summarised in the app-store release notes.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Ask about anything on this page in the
+    <a href="https://github.com/DominikPinsel/lingo-swipe-privacy/issues">issue
+    tracker of this repository</a>, or through the
+    <a href="../support/">support page</a>. Please do not include personal
+    details you would rather keep private — a privacy question rarely needs any.
+  </p>
+
+  <h2>About this website</h2>
+  <p>
+    These pages are static HTML. They set no cookies, run no scripts, load no
+    fonts or files from any other domain and report nothing about you. The host
+    (GitHub Pages) keeps ordinary server request logs for its own security and
+    abuse purposes; nothing else is recorded here.
+  </p>
+</main>
+
+<footer>
+  <nav aria-label="Footer">
+    <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../support/">Support</a></li>
+      <li><a href="./">Privacy notice</a></li>
+    </ul>
+  </nav>
+  <p>Plain HTML: no cookies, no scripts, no analytics.</p>
+</footer>
+</body>
+</html>
